@@ -54,7 +54,7 @@ def _call_anthropic(question: str, context: str) -> str:
     import anthropic
 
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")
+    model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
 
     message = client.messages.create(
         model=model,
@@ -67,7 +67,9 @@ def _call_anthropic(question: str, context: str) -> str:
             }
         ],
     )
-    return message.content[0].text
+    # Current models can emit thinking blocks alongside text, so pick the text
+    # blocks out rather than assuming content[0] is the answer.
+    return "".join(b.text for b in message.content if b.type == "text")
 
 
 def _call_openai(question: str, context: str) -> str:
