@@ -1,0 +1,16 @@
+
+# --- Core RAG pipeline ---
+sentence-transformers>=2.7.0   # local embedding model (no API key needed)
+faiss-cpu>=1.8.0                # vector similarity search
+pypdf>=4.2.0                    # PDF text extraction
+
+# --- LLM providers (pick one, or keep both) ---
+anthropic>=0.34.0               # Claude API
+openai>=1.30.0                  # OpenAI API (optional alternative)
+
+# --- App / UI ---
+streamlit>=1.36.0
+python-dotenv>=1.0.1
+
+# --- Testing ---
+pytest>=8.0.0

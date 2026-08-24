@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Vector store data (regenerated from source docs — don't commit)
+data/*.index
+data/*.pkl
+data/*.json
+
+# Uploaded documents (user data, not source code) — sample_docs/ demo files are kept
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
