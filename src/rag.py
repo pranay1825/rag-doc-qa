@@ -91,6 +91,26 @@ def _call_openai(question: str, context: str) -> str:
     return response.choices[0].message.content
 
 
+def _call_ollama(question: str, context: str) -> str:
+    import ollama
+
+    model = os.environ.get("OLLAMA_MODEL", "llama3.1")
+    host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+
+    client = ollama.Client(host=host)
+    response = client.chat(
+        model=model,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": f"Document excerpts:\n\n{context}\n\nQuestion: {question}",
+            },
+        ],
+    )
+    return response["message"]["content"]
+
+
 def answer_question(store: VectorStore, question: str, top_k: int = 4) -> RagAnswer:
     """The full RAG call: retrieve relevant chunks, then generate a grounded answer."""
     results = store.search(question, top_k=top_k)
@@ -105,7 +125,9 @@ def answer_question(store: VectorStore, question: str, top_k: int = 4) -> RagAns
         answer = _call_anthropic(question, context)
     elif provider == "openai":
         answer = _call_openai(question, context)
+    elif provider == "ollama":
+        answer = _call_ollama(question, context)
     else:
-        raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (expected 'anthropic' or 'openai')")
+        raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (expected 'anthropic', 'openai', or 'ollama')")
 
     return RagAnswer(answer=answer, sources=results)
