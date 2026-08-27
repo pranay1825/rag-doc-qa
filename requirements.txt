@@ -4,9 +4,10 @@ sentence-transformers>=2.7.0   # local embedding model (no API key needed)
 faiss-cpu>=1.8.0                # vector similarity search
 pypdf>=4.2.0                    # PDF text extraction
 
-# --- LLM providers (pick one, or keep both) ---
+# --- LLM providers (pick one, or keep more than one) ---
 anthropic>=0.34.0               # Claude API
 openai>=1.30.0                  # OpenAI API (optional alternative)
+ollama>=0.3.0                   # Local models via Ollama (optional, free, no API key)
 
 # --- App / UI ---
 streamlit>=1.36.0
