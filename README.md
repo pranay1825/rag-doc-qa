@@ -6,7 +6,7 @@ to answer using only that content, citing which file each fact came from.
 
 Built with: Python, [Streamlit](https://streamlit.io) (UI), [sentence-transformers](https://www.sbert.net/)
 (embeddings), [FAISS](https://github.com/facebookresearch/faiss) (vector search), and the
-Anthropic or OpenAI API (answer generation).
+Anthropic API, OpenAI API, or a local [Ollama](https://ollama.com) model (answer generation).
 
 ## What is RAG, and why build this?
 
@@ -81,17 +81,18 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-3. Add an API key: The app calls a hosted LLM for the final answer
-(embeddings and search are fully local/free). Copy the example env file:
+3. Configure an LLM (embeddings and search are fully local/free either way).
+Copy the example env file:
 
 ```bash
 cp .env.example .env
 ```
 
-Then open `.env` and set `LLM_PROVIDER` to `anthropic` or `openai`, and fill
-in the matching key:
-- Anthropic: https://console.anthropic.com/settings/keys
-- OpenAI: https://platform.openai.com/api-keys
+Then open `.env` and set `LLM_PROVIDER` to `anthropic`, `openai`, or `ollama`:
+- Anthropic (paid API key): https://console.anthropic.com/settings/keys
+- OpenAI (paid API key): https://platform.openai.com/api-keys
+- Ollama (free, runs locally, no key): install from https://ollama.com, run
+  `ollama pull llama3.1`, then just leave `LLM_PROVIDER=ollama` — no key needed.
 
 4. Run it:
 
