@@ -84,7 +84,8 @@ if st.button("Ask", type="primary", disabled=not question):
                 st.stop()
 
         st.subheader("Answer")
-        st.write(result.answer)
+        # Escape $ so dollar amounts in the answer aren't parsed as LaTeX math.
+        st.write(result.answer.replace("$", "\\$"))
 
         with st.expander(f"Sources ({len(result.sources)} chunks retrieved)"):
             for r in result.sources:
